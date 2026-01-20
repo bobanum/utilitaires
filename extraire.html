@@ -1,3 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
 <!doctype html>
 <html lang="fr">
 <head>
@@ -6,6 +17,7 @@
 	<title>Extraction étudiants</title>
 	<link rel="stylesheet" href="css/site.css">
 	<link rel="stylesheet" href="css/extraire.css">
+	<script src="./index.js" type="module"></script>
 </head>
 <body>
 	<header class="site-header">
@@ -60,11 +72,11 @@
 				<div style="display:flex;justify-content:space-between;align-items:center">
 					<label>Format CSV</label>
 					<div style="display:flex;gap:8px;align-items:center">
-						<button id="btnCopyTsv">Copier CSV</button>
-						<a id="downloadTsv" class="btn" download> Télécharger CSV</a>
+						<button id="btnCopyCsv">Copier CSV</button>
+						<a id="downloadCsv" class="btn" download> Télécharger CSV</a>
 					</div>
 				</div>
-				<pre id="tsvOutput">="Matricule";="Nom";="Prénom"</pre>
+				<pre id="csvOutput">="Matricule";="Nom";="Prénom"</pre>
 			</div>
 
 			<div class="panel" data-format="html">
@@ -117,7 +129,6 @@
 		<div class="container">© 2026 — Utilitaires</div>
 	</footer>
 
-	<script src="src/extraire.js"></script>
 </body>
 </html>
 
