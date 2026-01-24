@@ -1,16 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
-</html>
 <!doctype html>
 <html lang="fr">
+
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -19,116 +9,128 @@
 	<link rel="stylesheet" href="css/extraire.css">
 	<script src="./index.js" type="module"></script>
 </head>
+
 <body>
-	<header class="site-header">
-		<div class="container">
-			<h1 class="site-title">Utilitaires</h1>
-			<nav class="main-nav">
-				<a href="index.html" class="nav-link">Accueil</a>
-				<a href="extraire.html" class="nav-link">Extraction étudiants</a>
-			</nav>
-		</div>
-	</header>
-
-	<main class="container">
-		<h1>Extraction étudiants</h1>
-
-		<label for="inputText">Collez le texte ici :</label>
-		<textarea id="inputText" placeholder="Collez le texte brut contenant la liste des étudiants..."></textarea>
-
-		<div class="row">
-			<button id="btnParse">Extraire</button>
-			<span id="count" style="margin-left:8px;color:#555"></span>
-		</div>
-
-		<div class="outputs">
-			<div class="formats-tabs">
-				<div class="tabs" role="tablist">
-					<button class="tab-btn active" data-format="json">JSON</button>
-					<button class="tab-btn" data-format="csv">CSV</button>
-					<button class="tab-btn" data-format="html">HTML</button>
-					<button class="tab-btn" data-format="sql">SQL</button>
-					<button class="tab-btn" data-format="md">Markdown</button>
-					<button class="tab-btn" data-format="xml">XML</button>
-				</div>
-				<div class="tab-panels">
-				
+	<div class="interface">
+		<header class="site-header">
+			<div class="container">
+				<h1 class="site-title"><a href="index.html"><img src="favicon.svg" alt=""> Utilitaires</a></h1>
+				<nav class="main-nav">
+					<a href="index.html" class="nav-link">Accueil</a>
+					<a href="extraire.html" class="nav-link">Extraction étudiants</a>
+				</nav>
+			</div>
+		</header>
+	
+		<main class="container">
+			<h1>Extraction étudiants</h1>
+	
+			<div class="input">
+				<label for="inputText">Collez le texte ici :</label>
+				<textarea id="inputText" placeholder="Collez le texte brut contenant la liste des étudiants..."></textarea>
+				<div class="row">
+					<button id="btnParse">Extraire</button>
+					<span id="count" style="margin-left:8px;color:#555"></span>
 				</div>
 			</div>
-
-			<!-- panels inserted by server-side patch -->
-			<div class="panel" data-format="json">
-				<div style="display:flex;justify-content:space-between;align-items:center">
-					<label>Format JSON</label>
-					<div style="display:flex;gap:8px;align-items:center">
-						<button id="btnCopyJson">Copier JSON</button>
-						<a id="downloadJson" class="btn" download> Télécharger JSON</a>
+	
+			<div class="outputs">
+				<div class="formats-tabs">
+					<div class="tabs" role="tablist">
+						<!-- <button class="tab-btn active" data-format="json">JSON</button>
+						<button class="tab-btn" data-format="csv">CSV</button>
+						<button class="tab-btn" data-format="html">HTML</button>
+						<button class="tab-btn" data-format="sql">SQL</button>
+						<button class="tab-btn" data-format="md">Markdown</button>
+						<button class="tab-btn" data-format="xml">XML</button> -->
+					</div>
+					<div class="tab-panels">
+						<!-- <div class="panel" data-format="application/json">
+							<header>
+								<h1>Format JSON</h1>
+								<div class="options">
+									<button id="btnCopyJson">Copier JSON</button>
+									<a id="downloadJson" class="btn" download> Télécharger JSON</a>
+								</div>
+							</header>
+							<pre id="jsonOutput">[]</pre>
+						</div>
+	
+						<div class="panel" data-format="application/vnd.ms-excel">
+							<header>
+								<h1>Format Excel</h1>
+								<div class="options">
+									<button id="btnCopyExcel">Copier Excel</button>
+									<a id="downloadExcel" class="btn" download> Télécharger Excel</a>
+								</div>
+							</header>
+							<pre id="excelOutput">="Matricule" ="Nom" ="Prénom"</pre>
+						</div>
+						<div class="panel" data-format="text/csv">
+							<header>
+								<h1>Format CSV</h1>
+								<div class="options">
+									<button id="btnCopyCsv">Copier CSV</button>
+									<a id="downloadCsv" class="btn" download> Télécharger CSV</a>
+								</div>
+							</header>
+							<pre id="csvOutput">="Matricule";="Nom";="Prénom"</pre>
+						</div>
+	
+						<div class="panel" data-format="text/html">
+							<header>
+								<h1>Format HTML</h1>
+								<div class="options">
+									<button id="btnCopyHtml">Copier HTML</button>
+									<a id="downloadHtml" class="btn" download> Télécharger HTML</a>
+								</div>
+							</header>
+							<div id="htmlOutput" class="html-output">&lt;table&gt;...&lt;/table&gt;</div>
+						</div>
+	
+						<div class="panel" data-format="application/sql">
+							<header>
+								<h1>Format SQL</h1>
+								<div class="options">
+									<button id="btnCopySql">Copier SQL</button>
+									<a id="downloadSql" class="btn" download> Télécharger SQL</a>
+								</div>
+							</header>
+							<pre id="sqlOutput">-- INSERT statements</pre>
+						</div>
+	
+						<div class="panel" data-format="text/markdown">
+							<header>
+								<h1>Format Markdown</h1>
+								<div class="options">
+									<button id="btnCopyMd">Copier Markdown</button>
+									<a id="downloadMd" class="btn" download> Télécharger MD</a>
+								</div>
+							</header>
+							<pre id="mdOutput">| Matricule | Nom | Prénom |\n|---|---|---|</pre>
+						</div>
+	
+						<div class="panel" data-format="application/xml">
+							<header>
+								<h1>Format XML</h1>
+								<div class="options">
+									<button id="btnCopyXml">Copier XML</button>
+									<a id="downloadXml" class="btn" download> Télécharger XML</a>
+								</div>
+							</header>
+							<pre id="xmlOutput">&lt;etudiants&gt;...&lt;/etudiants&gt;</pre>
+						</div> -->
 					</div>
 				</div>
-				<pre id="jsonOutput">[]</pre>
 			</div>
-
-			<div class="panel" data-format="csv">
-				<div style="display:flex;justify-content:space-between;align-items:center">
-					<label>Format CSV</label>
-					<div style="display:flex;gap:8px;align-items:center">
-						<button id="btnCopyCsv">Copier CSV</button>
-						<a id="downloadCsv" class="btn" download> Télécharger CSV</a>
-					</div>
-				</div>
-				<pre id="csvOutput">="Matricule";="Nom";="Prénom"</pre>
-			</div>
-
-			<div class="panel" data-format="html">
-				<div style="display:flex;justify-content:space-between;align-items:center">
-					<label>Format HTML</label>
-					<div style="display:flex;gap:8px;align-items:center">
-						<button id="btnCopyHtml">Copier HTML</button>
-						<a id="downloadHtml" class="btn" download> Télécharger HTML</a>
-					</div>
-				</div>
-				<div id="htmlOutput" class="html-output">&lt;table&gt;...&lt;/table&gt;</div>
-			</div>
-
-			<div class="panel" data-format="sql">
-				<div style="display:flex;justify-content:space-between;align-items:center">
-					<label>Format SQL</label>
-					<div style="display:flex;gap:8px;align-items:center">
-						<button id="btnCopySql">Copier SQL</button>
-						<a id="downloadSql" class="btn" download> Télécharger SQL</a>
-					</div>
-				</div>
-				<pre id="sqlOutput">-- INSERT statements</pre>
-			</div>
-
-			<div class="panel" data-format="md">
-				<div style="display:flex;justify-content:space-between;align-items:center">
-					<label>Format Markdown</label>
-					<div style="display:flex;gap:8px;align-items:center">
-						<button id="btnCopyMd">Copier Markdown</button>
-						<a id="downloadMd" class="btn" download> Télécharger MD</a>
-					</div>
-				</div>
-				<pre id="mdOutput">| Matricule | Nom | Prénom |\n|---|---|---|</pre>
-			</div>
-
-			<div class="panel" data-format="xml">
-				<div style="display:flex;justify-content:space-between;align-items:center">
-					<label>Format XML</label>
-					<div style="display:flex;gap:8px;align-items:center">
-						<button id="btnCopyXml">Copier XML</button>
-						<a id="downloadXml" class="btn" download> Télécharger XML</a>
-					</div>
-				</div>
-				<pre id="xmlOutput">&lt;etudiants&gt;...&lt;/etudiants&gt;</pre>
-			</div>
-		</div>
-	</main>
-
-	<footer class="site-footer">
-		<div class="container">© 2026 — Utilitaires</div>
-	</footer>
+	
+		</main>
+	
+		<footer class="site-footer">
+			<div class="container">© 2026 — Utilitaires</div>
+		</footer>
+	</div>
 
 </body>
-</html>
 
+</html>

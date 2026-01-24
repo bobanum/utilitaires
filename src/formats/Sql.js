@@ -2,19 +2,14 @@ import { Format } from '../Format.js';
 
 
 export class Sql extends Format {
-    static props = {
-        code: 'Code',
-        cours: 'Cours',
-        groupe: 'Groupe',
-        nom: 'Nom',
-        prenom: 'Prénom',
-        matricule: 'Matricule',
-    }
-    static esc(value) {
+    static label = 'SQL';
+    static extension = 'sql';
+    static format = 'application/sql';
+    esc(value) {
         return "'" + String(value || '').replace(/'/g, "''") + "'";
     }
-    static formatList(list) {
-        const props = Object.keys(this.props);
+    formatList(list) {
+        const props = this.propsKeys;
         const columns = props.join(', ');
         const lines = [];
         for (const student of list) {
@@ -22,8 +17,8 @@ export class Sql extends Format {
         }
         return lines.join('\n');
     }
-    static formatStudent(student) {
-        const props = Object.keys(this.props);
+    formatStudent(student) {
+        const props = this.propsKeys;
         const columns = props.join(', ');
         const values = props.map(prop => this.esc(student[prop])).join(", ");
         return 'INSERT INTO etudiants (' + columns + ') VALUES (' + values + ');';

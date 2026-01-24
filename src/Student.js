@@ -7,12 +7,17 @@ export class Student {
         prenom: 'Prénom',
         matricule: 'Matricule',
     }
+    static get propsKeys() {
+        return Object.keys(this.props);
+    }
+    static get propsLabels() {
+        return Object.values(this.props);
+    }
 	constructor(obj = {}){
-        Object.keys(Student.props).forEach(prop => {
+        Student.propsKeys.forEach(prop => {
             this[prop] = obj[prop] ?? '';
         });
 	}
-
 	toPlainObject(){
 		return {
             code: this.code, 

@@ -2,15 +2,10 @@ import { Format } from '../Format.js';
 
 
 export class Xml extends Format {
-    static props = {
-        code: 'Code',
-        cours: 'Cours',
-        groupe: 'Groupe',
-        nom: 'Nom',
-        prenom: 'Prénom',
-        matricule: 'Matricule',
-    }
-    static escapeXml(str) {
+    static label = 'XML';
+    static extension = 'xml';
+    static format = 'application/xml';
+    escapeXml(str) {
         return String(str || '')
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
@@ -18,7 +13,7 @@ export class Xml extends Format {
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&apos;');
     }
-    static formatList(list) {
+    formatList(list) {
         const rows = list.map(student => this.formatStudent(student));
         const result = [
             '<?xml version="1.0" encoding="UTF-8"?>',
@@ -26,14 +21,14 @@ export class Xml extends Format {
             ...rows,
             '</etudiants>'
         ];
-        this.indent.call(result);
+        Xml.indent.call(result);
         result.toString = function () {
             return this.join('\n');
         };
         return result;
     }
-    static formatStudent(student) {
-        const props = Object.keys(this.props);
+    formatStudent(student) {
+        const props = this.propsKeys;
         const result = [
             '<etudiant>',
             props.map(prop => {

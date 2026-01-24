@@ -1,10 +1,12 @@
 import { Format } from '../Format.js';
-import { Student } from '../Student.js';
 
 export class Html extends Format {
-    static formatList(list) {
+    static label = 'HTML';
+    static extension = 'html';
+    static format = 'text/html';
+    formatList(list) {
         const groups = (typeof window !== 'undefined' && window.__lastParsedGroups) || (typeof __lastParsedGroups !== 'undefined' && __lastParsedGroups) || null;
-        const labels = Object.values(Student.props);
+        const labels = this.propsLabels;
         let result = [];
         if (groups && groups.length) {
             for (const group of groups) {
@@ -27,9 +29,9 @@ export class Html extends Format {
         result.toString = function () {
             return this.join('\n');
         };
-        return this.indent.call(result);
+        return Html.indent.call(result);
     }
-    static formatGroup(group) {
+    formatGroup(group) {
         const rows = group.students.map(student => {
             return this.formatStudent(student);
         });
@@ -40,17 +42,17 @@ export class Html extends Format {
         ];
         return result;
     }
-    static formatStudent(student) {
-        const props = Object.keys(Student.props);
+    formatStudent(student) {
+        const props = this.propsKeys;
         const result = [
             '<tr>',
             props.map(prop => '<td>' + this.escapeHtml(student[prop]) + '</td>'),
             '</tr>'
-        ]
+        ];
         return result;
     }
 
-    static formatFile(list) {
+    formatFile(list) {
         const result = [
             '<!DOCTYPE html>',
             '<html lang="fr">',
@@ -67,10 +69,10 @@ export class Html extends Format {
             return this.join('\n');
         };
 
-        this.indent.call(result);
+        Html.indent.call(result);
         return result;
     }
-    static escapeHtml(str) {
+    escapeHtml(str) {
         return String(str || '')
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
@@ -78,7 +80,7 @@ export class Html extends Format {
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&apos;');
     }
-    static thead(labels = []) {
+    thead(labels = []) {
         let result = [
             '<thead>',
             ['<tr>',

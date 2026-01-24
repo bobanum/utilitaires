@@ -1,47 +1,49 @@
 <!doctype html>
 <html lang="fr">
+
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Utilitaires — Accueil</title>
-  <link rel="stylesheet" href="css/site.css">
-  <script src="index.js" type="module"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Utilitaires — Accueil</title>
+    <link rel="shortcut icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="index.js" type="module"></script>
 </head>
+
 <body>
-  <header class="site-header">
-    <div class="container">
-      <h1 class="site-title">Utilitaires</h1>
-      <nav class="main-nav">
-        <a href="extraire.html" class="nav-link">Extraction étudiants</a>
-        <a href="#" class="nav-link disabled">À venir</a>
-      </nav>
+    <div class="interface">
+		<header class="site-header">
+			<div class="container">
+				<h1 class="site-title"><a href="index.html"><img src="favicon.svg" alt=""> Utilitaires</a></h1>
+				<nav class="main-nav">
+					<a href="index.html" class="nav-link">Accueil</a>
+					<a href="extraire.html" class="nav-link">Extraction étudiants</a>
+				</nav>
+			</div>
+		</header>
+        <main class="container">
+            <section class="intro">
+                <h2>Boîte à outils</h2>
+                <p>Page d'accueil pour regrouper des utilitaires. Cliquez sur une carte pour ouvrir l'outil.</p>
+            </section>
+            <section class="grid">
+                <article class="card">
+                    <h3>Extraction étudiants</h3>
+                    <p>Collez le texte brut d'Omnivox pour extraire matricule, nom et prénom au format JSON ou tabulé.</p>
+                    <a class="btn" href="extraire.html">Ouvrir</a>
+                </article>
+                <article class="card muted">
+                    <h3>À venir</h3>
+                    <p>Ajouter de nouveaux utilitaires ici — import/export, nettoyage, etc.</p>
+                    <span class="btn disabled">Prochainement</span>
+                </article>
+            </section>
+        </main>
+        <footer class="site-footer">
+            <div class="container">© 2026 — Utilitaires</div>
+        </footer>
     </div>
-  </header>
-
-  <main class="container">
-    <section class="intro">
-      <h2>Boîte à outils</h2>
-      <p>Page d'accueil pour regrouper des utilitaires. Cliquez sur une carte pour ouvrir l'outil.</p>
-    </section>
-
-    <section class="grid">
-      <article class="card">
-        <h3>Extraction étudiants</h3>
-        <p>Collez le texte brut d'Omnivox pour extraire matricule, nom et prénom au format JSON ou tabulé.</p>
-        <a class="btn" href="extraire.html">Ouvrir</a>
-      </article>
-
-      <article class="card muted">
-        <h3>À venir</h3>
-        <p>Ajouter de nouveaux utilitaires ici — import/export, nettoyage, etc.</p>
-        <span class="btn disabled">Prochainement</span>
-      </article>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">© 2026 — Utilitaires</div>
-  </footer>
 
 </body>
+
 </html>
